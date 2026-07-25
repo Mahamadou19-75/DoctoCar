@@ -317,8 +317,9 @@ footer {
     .actions {
         min-width: 280px;
     }
+}
 
-    /* Page de connexion */
+/* Page de connexion */
 
 .login-page {
     display: flex;
@@ -389,5 +390,4 @@ footer {
 
 .logout-button:hover {
     background: #b91c1c;
-}
 }
