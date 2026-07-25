@@ -37,5 +37,11 @@ def create_app():
         """Affiche la page d'accueil."""
         return render_template("index.html")
 
+    # Route du tableau de bord administrateur
+    @app.route("/admin")
+    def admin():
+        """Affiche le tableau de bord administrateur."""
+        return render_template("admin.html")
+
     # Retourne l'application configurée
     return app

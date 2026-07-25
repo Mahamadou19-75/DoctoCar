@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administration - DoctoCar</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-header">
+        <div>
+            <h1>DoctoCar</h1>
+            <p>Tableau de bord administrateur</p>
+        </div>
+
+        <a href="/" class="nav-button">
+            Retour au site
+        </a>
+    </header>
+
+    <main class="admin-main">
+
+        <section class="section-heading">
+            <p class="eyebrow">Administration</p>
+            <h2>Liste des rendez-vous</h2>
+        </section>
+
+        <div class="table-container">
+
+            <table class="appointments-table">
+
+                <thead>
+                    <tr>
+                        <th>Client</th>
+                        <th>Téléphone</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Heure</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+
+                <tbody id="appointments-list">
+                    <tr>
+                        <td colspan="6">
+                            Chargement des rendez-vous...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p id="admin-message" class="form-message"></p>
+
+    </main>
+
+    <script
+        src="{{ url_for('static', filename='js/admin.js') }}"
+    ></script>
+
+</body>
+</html>
