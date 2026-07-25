@@ -11,19 +11,25 @@ db = SQLAlchemy()
 # Création du gestionnaire de connexion
 login_manager = LoginManager()
 
-# Page vers laquelle l'utilisateur est redirigé s'il n'est pas connecté
+# Route utilisée lorsqu'un utilisateur non connecté accède à l'administration
 login_manager.login_view = "auth.login"
-login_manager.login_message = "Veuillez vous connecter pour accéder à cette page."
+login_manager.login_message = (
+    "Veuillez vous connecter pour accéder à cette page."
+)
 
 
-def create_app():
+def create_app(test_config=None):
     """Crée et configure l'application Flask."""
 
     # Création de l'application Flask
     app = Flask(__name__)
 
-    # Chargement de la configuration
+    # Chargement de la configuration principale
     app.config.from_object(Config)
+
+    # Charge une configuration spéciale pendant les tests
+    if test_config:
+        app.config.update(test_config)
 
     # Connexion de SQLAlchemy à l'application
     db.init_app(app)
@@ -34,14 +40,15 @@ def create_app():
     # Importation des modèles
     from app.models import Appointment, Service, User
 
-    # Fonction utilisée pour retrouver l'utilisateur connecté
+    # Fonction permettant de retrouver l'utilisateur connecté
     @login_manager.user_loader
     def load_user(user_id):
-        """Charge l'utilisateur à partir de son identifiant."""
+        """Charge un utilisateur à partir de son identifiant."""
         return db.session.get(User, int(user_id))
 
     # Importation et enregistrement des routes
     from app.routes import api, auth
+
     app.register_blueprint(api)
     app.register_blueprint(auth)
 
