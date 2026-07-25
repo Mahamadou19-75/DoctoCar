@@ -20,6 +20,13 @@ def create_app():
     # Connexion de SQLAlchemy à l'application
     db.init_app(app)
 
+    # Importation des modèles
+    from app.models import Appointment, Service, User
+
+    # Création automatique des tables
+    with app.app_context():
+        db.create_all()
+
     # Route de la page d'accueil
     @app.route("/")
     def home():
