@@ -20,6 +20,10 @@ def create_app():
     # Connexion de SQLAlchemy à l'application
     db.init_app(app)
 
+    # Importation et enregistrement des routes API
+    from app.routes import api
+    app.register_blueprint(api)
+
     # Importation des modèles
     from app.models import Appointment, Service, User
 
