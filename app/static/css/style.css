@@ -240,6 +240,46 @@ footer {
     font-size: 0.9rem;
 }
 
+/* Boutons d'action */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.action-button {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+.confirm-button {
+    background: #15803d;
+}
+
+.confirm-button:hover {
+    background: #166534;
+}
+
+.edit-button {
+    background: #d97706;
+}
+
+.edit-button:hover {
+    background: #b45309;
+}
+
+.delete-button {
+    background: #dc2626;
+}
+
+.delete-button:hover {
+    background: #b91c1c;
+}
+
 /* Adaptation aux téléphones */
 
 @media (max-width: 700px) {
@@ -272,5 +312,9 @@ footer {
 
     .admin-main {
         padding: 40px 5%;
+    }
+
+    .actions {
+        min-width: 280px;
     }
 }
