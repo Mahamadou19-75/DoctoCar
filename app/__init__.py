@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 
 from config import Config
@@ -35,7 +35,7 @@ def create_app():
     @app.route("/")
     def home():
         """Affiche la page d'accueil."""
-        return "<h1>Bienvenue sur DoctoCar 🚗</h1>"
+        return render_template("index.html")
 
     # Retourne l'application configurée
     return app
