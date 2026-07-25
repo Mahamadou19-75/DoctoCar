@@ -317,4 +317,77 @@ footer {
     .actions {
         min-width: 280px;
     }
+
+    /* Page de connexion */
+
+.login-page {
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: linear-gradient(
+        135deg,
+        #111827,
+        #1e3a8a
+    );
+}
+
+.login-container {
+    width: 100%;
+    max-width: 460px;
+}
+
+.login-card {
+    padding: 40px;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.login-card h1 {
+    margin: 8px 0 12px;
+}
+
+.login-description {
+    margin-bottom: 28px;
+    color: #64748b;
+}
+
+.login-button {
+    width: 100%;
+    font-size: 1rem;
+}
+
+.back-link {
+    display: block;
+    margin-top: 22px;
+    color: #2563eb;
+    text-align: center;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* Navigation administrateur */
+
+.admin-navigation {
+    display: flex;
+    gap: 12px;
+}
+
+.logout-button {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 8px;
+    color: white;
+    background: #dc2626;
+    text-decoration: none;
+}
+
+.logout-button:hover {
+    background: #b91c1c;
+}
 }

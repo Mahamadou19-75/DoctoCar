@@ -1,4 +1,5 @@
 from flask import Flask, render_template
+from flask_login import LoginManager
 from flask_sqlalchemy import SQLAlchemy
 
 from config import Config
@@ -6,6 +7,13 @@ from config import Config
 
 # Création de l'objet SQLAlchemy
 db = SQLAlchemy()
+
+# Création du gestionnaire de connexion
+login_manager = LoginManager()
+
+# Page vers laquelle l'utilisateur est redirigé s'il n'est pas connecté
+login_manager.login_view = "auth.login"
+login_manager.login_message = "Veuillez vous connecter pour accéder à cette page."
 
 
 def create_app():
@@ -20,12 +28,22 @@ def create_app():
     # Connexion de SQLAlchemy à l'application
     db.init_app(app)
 
-    # Importation et enregistrement des routes API
-    from app.routes import api
-    app.register_blueprint(api)
+    # Connexion de Flask-Login à l'application
+    login_manager.init_app(app)
 
     # Importation des modèles
     from app.models import Appointment, Service, User
+
+    # Fonction utilisée pour retrouver l'utilisateur connecté
+    @login_manager.user_loader
+    def load_user(user_id):
+        """Charge l'utilisateur à partir de son identifiant."""
+        return db.session.get(User, int(user_id))
+
+    # Importation et enregistrement des routes
+    from app.routes import api, auth
+    app.register_blueprint(api)
+    app.register_blueprint(auth)
 
     # Création automatique des tables
     with app.app_context():
@@ -36,12 +54,6 @@ def create_app():
     def home():
         """Affiche la page d'accueil."""
         return render_template("index.html")
-
-    # Route du tableau de bord administrateur
-    @app.route("/admin")
-    def admin():
-        """Affiche le tableau de bord administrateur."""
-        return render_template("admin.html")
 
     # Retourne l'application configurée
     return app
