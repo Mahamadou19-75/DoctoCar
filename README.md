@@ -54,8 +54,6 @@ Le client peut consulter les prestations proposées et envoyer une demande de re
 
 DoctoCar utilise une architecture organisée en plusieurs composants :
 
-https://github.com/Mahamadou19-75/DoctoCar.git
-
 ```text
 Navigateur
     |
@@ -70,6 +68,52 @@ SQLAlchemy
     |
     v
 Base de données SQLite
+
+
+## Diagramme d’architecture
+
+```mermaid
+flowchart TD
+    A[Utilisateur] --> B[Frontend]
+    B --> C[HTML CSS JavaScript]
+    C --> D[Fetch API]
+    D --> E[Backend Flask]
+    E --> F[SQLAlchemy]
+    F --> G[Base de données SQLite]
+```
+
+
+
+## Diagramme de la base de données
+
+```mermaid
+erDiagram
+    SERVICE ||--o{ APPOINTMENT : possède
+
+    USER {
+        int id PK
+        string username
+        string password_hash
+    }
+
+    SERVICE {
+        int id PK
+        string name
+        string description
+        float price
+    }
+
+    APPOINTMENT {
+        int id PK
+        string client_name
+        string phone
+        date appointment_date
+        time appointment_time
+        string status
+        datetime created_at
+        int service_id FK
+    }
+```
 
 
 
