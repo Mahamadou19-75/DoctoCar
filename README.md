@@ -82,6 +82,18 @@ flowchart TD
     F --> G[Base de données SQLite]
 ```
 
+## Diagramme d’architecture
+
+```mermaid
+flowchart TD
+    A[Utilisateur] --> B[Frontend]
+    B --> C[HTML CSS JavaScript]
+    C --> D[Fetch API]
+    D --> E[Backend Flask]
+    E --> F[SQLAlchemy]
+    F --> G[Base de données SQLite]
+```
+
 
 
 ## Diagramme de la base de données
